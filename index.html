@@ -3,27 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
-      content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
-
-<title>情侣飞行棋 · 原图玩法版</title>
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>情侣飞行棋 V1.0 · 原始玩法版</title>
 
 <style>
 :root{
-  --bg:#f2f2f7;
-  --card:#ffffff;
-  --text:#1c1c1e;
-  --sub:#8e8e93;
-  --blue:#007aff;
-  --red:#ff3b30;
-  --yellow:#ffcc00;
-  --green:#34c759;
-  --purple:#af52de;
-  --orange:#ff9500;
-  --radius:18px;
-  --safeTop:env(safe-area-inset-top,0px);
-  --safeBottom:env(safe-area-inset-bottom,0px);
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display",
-          "SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  --bg:#f3f4f6;
+  --card:#fff;
+  --text:#202124;
+  --sub:#73777f;
+  --blue:#4d9de0;
+  --blue2:#2477bd;
+  --yellow:#f7c843;
+  --red:#ef3d32;
+  --green:#54a85c;
+  --purple:#7d5ac7;
+  --border:#222;
 }
 
 *{
@@ -31,30 +26,28 @@
   -webkit-tap-highlight-color:transparent;
 }
 
-html,
-body{
+html,body{
   margin:0;
   width:100%;
   height:100%;
   overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,
+  "SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
   background:var(--bg);
   color:var(--text);
-  font-family:var(--font);
 }
 
-button,
-input{
+button,input{
   font-family:inherit;
 }
 
 button{
-  border:0;
+  cursor:pointer;
 }
 
 #app{
   width:100%;
   height:100%;
-  position:relative;
 }
 
 .page{
@@ -62,11 +55,10 @@ button{
   inset:0;
   display:none;
   overflow:auto;
-  background:var(--bg);
   padding:
-    calc(18px + var(--safeTop))
+    calc(14px + env(safe-area-inset-top))
     14px
-    calc(18px + var(--safeBottom));
+    calc(20px + env(safe-area-inset-bottom));
 }
 
 .page.active{
@@ -74,514 +66,382 @@ button{
 }
 
 .container{
-  width:min(440px,100%);
+  width:min(620px,100%);
   margin:auto;
 }
 
-.logo{
+h1{
   text-align:center;
-  font-size:29px;
-  font-weight:800;
-  letter-spacing:-1px;
-  margin:18px 0 7px;
-}
-
-.logo small{
-  display:block;
-  font-size:13px;
-  color:var(--sub);
-  font-weight:500;
-  margin-top:7px;
+  margin:10px 0 16px;
+  font-size:26px;
 }
 
 .card{
-  background:rgba(255,255,255,.95);
-  border-radius:var(--radius);
-  padding:18px;
-  margin-bottom:14px;
-  box-shadow:
-    0 8px 25px rgba(0,0,0,.06);
+  background:white;
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:12px;
+  box-shadow:0 5px 18px rgba(0,0,0,.08);
 }
 
-.sectionTitle{
-  font-size:14px;
+.title{
+  font-weight:800;
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+.desc{
   color:var(--sub);
-  margin-bottom:9px;
-}
-
-.bigTitle{
-  font-size:21px;
-  font-weight:750;
-  text-align:center;
-  margin:7px 0 18px;
+  font-size:14px;
+  line-height:1.65;
 }
 
 .btn{
   width:100%;
-  min-height:48px;
+  border:0;
   border-radius:14px;
-  font-size:16px;
+  padding:14px 16px;
+  font-size:17px;
   font-weight:700;
-  cursor:pointer;
 }
 
-.btn:active{
-  transform:scale(.985);
+.btn.primary{
+  background:#147ef5;
+  color:#fff;
 }
 
-.btnBlue{
-  background:var(--blue);
-  color:white;
+.btn.secondary{
+  background:#e8e9ed;
+  color:#222;
 }
 
-.btnGray{
-  background:#e5e5ea;
-  color:var(--text);
+.row{
+  display:flex;
+  gap:10px;
 }
 
-.btnRed{
-  background:var(--red);
-  color:white;
+.row>*{
+  flex:1;
 }
 
-.btnGreen{
-  background:var(--green);
-  color:white;
-}
-
-.nameRow{
+.playerBox{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
 }
 
-.nameBox{
-  background:#f2f2f7;
-  border-radius:16px;
-  padding:13px;
+.player{
+  background:#f7f7f9;
+  border-radius:15px;
+  padding:12px;
+  text-align:center;
 }
 
 .avatar{
-  width:55px;
-  height:55px;
-  margin:0 auto 9px;
+  width:54px;
+  height:54px;
   border-radius:50%;
   display:flex;
   align-items:center;
   justify-content:center;
+  margin:0 auto 8px;
   color:white;
-  font-size:21px;
+  font-size:22px;
   font-weight:800;
 }
 
 .nameInput{
   width:100%;
   border:0;
-  outline:0;
   background:white;
   border-radius:10px;
   padding:10px;
   text-align:center;
   font-size:15px;
-}
-
-.vs{
-  position:absolute;
-  left:50%;
-  transform:translateX(-50%);
-  margin-top:20px;
-  color:var(--sub);
-  font-size:12px;
-  font-weight:800;
+  outline:none;
 }
 
 .segment{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  background:#e5e5ea;
-  padding:3px;
-  border-radius:11px;
-  gap:3px;
+  display:flex;
+  gap:6px;
 }
 
 .segment button{
-  padding:10px 4px;
-  background:transparent;
-  border-radius:8px;
-  font-size:13px;
-  color:var(--text);
+  flex:1;
+  border:0;
+  background:#e8e9ed;
+  border-radius:10px;
+  padding:9px 4px;
 }
 
 .segment button.active{
-  background:white;
-  box-shadow:0 1px 4px rgba(0,0,0,.12);
+  background:#147ef5;
+  color:white;
   font-weight:700;
-}
-
-.infoList{
-  padding-left:20px;
-  margin:0;
-  font-size:14px;
-  line-height:1.7;
-}
-
-.infoList li{
-  margin-bottom:3px;
 }
 
 /* GAME */
 
 #gamePage{
   padding:0;
-  overflow:hidden;
+  background:#eef0f2;
 }
 
 .gameHeader{
   height:58px;
-  padding:
-    calc(7px + var(--safeTop))
-    12px
-    7px;
-  background:rgba(255,255,255,.9);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(0,0,0,.07);
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
   display:flex;
   align-items:center;
   justify-content:space-between;
-  position:relative;
-  z-index:20;
+  padding:
+    calc(6px + env(safe-area-inset-top))
+    12px
+    6px;
+  border-bottom:1px solid #ddd;
 }
 
 .turnInfo{
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:7px;
   font-size:14px;
   font-weight:700;
 }
 
 .turnDot{
-  width:11px;
-  height:11px;
+  width:10px;
+  height:10px;
   border-radius:50%;
 }
 
-.headerRound{
-  color:var(--sub);
-  font-size:11px;
-}
-
-.gameMain{
+.gameArea{
   height:calc(100% - 58px);
-  display:flex;
-  flex-direction:column;
+  overflow:auto;
+  padding:8px;
 }
 
-.boardArea{
-  flex:1;
-  min-height:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:7px;
+.boardWrap{
+  width:min(96vw,760px);
+  margin:0 auto;
 }
 
 .board{
   position:relative;
-  width:min(94vw,410px);
-  aspect-ratio:1/1;
-  background:
-    linear-gradient(
-      135deg,
-      #fff 0%,
-      #fafafa 100%
-    );
-  border-radius:24px;
-  box-shadow:
-    0 10px 30px rgba(0,0,0,.12);
+  width:100%;
+  aspect-ratio:1.15;
+  background:white;
+  border:2px solid #222;
   overflow:hidden;
 }
 
 /*
-  外框。
-  采用图片中“飞行棋环形路线”的感觉。
+  飞行棋轨道：
+  使用 CSS 网格模拟图片中的四周轨道。
 */
 
-.boardFrame{
+.track{
   position:absolute;
   inset:7%;
-  border:3px solid #d1d1d6;
-  border-radius:10px;
 }
 
-/* 中央区域 */
-
-.centerArea{
+.cell{
   position:absolute;
-  left:27%;
-  top:27%;
-  width:46%;
-  height:46%;
+  width:8.5%;
+  height:11%;
   background:#fff;
-  border:2px solid #d1d1d6;
-  border-radius:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  z-index:1;
-}
-
-.centerGoal{
-  width:72%;
-  height:72%;
-  border-radius:50%;
-  background:
-    linear-gradient(135deg,#ff3b30,#ff9500);
-  color:white;
+  border:1px solid #222;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
-  font-size:16px;
-  font-weight:800;
-  box-shadow:
-    0 6px 16px rgba(255,59,48,.3);
+  padding:2px;
+  font-size:clamp(7px,1.7vw,13px);
+  line-height:1.15;
+  overflow:hidden;
+  font-weight:600;
 }
 
-.centerGoal small{
-  display:block;
-  font-size:10px;
+.cell.blue{
+  background:#6da9dd;
+}
+
+.cell.yellow{
+  background:#f7d44f;
+}
+
+.cell.red{
+  background:#fff;
+  color:#e21d18;
+  font-weight:800;
+}
+
+.cell.rest{
+  background:#fff;
+}
+
+.cell.special{
+  background:#fff1a8;
+}
+
+.cell.start0{
+  border:3px solid #1976d2;
+}
+
+.cell.start1{
+  border:3px solid #e53935;
+}
+
+.center{
+  position:absolute;
+  left:30%;
+  top:29%;
+  width:40%;
+  height:42%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.centerTitle{
+  font-size:clamp(22px,5vw,45px);
+  color:#ed1717;
+  font-weight:900;
+  line-height:1.2;
+}
+
+.centerSub{
+  margin-top:12px;
+  color:#555;
+  font-size:clamp(11px,2vw,16px);
+}
+
+.goal{
+  position:absolute;
+  left:40%;
+  top:42%;
+  width:20%;
+  height:20%;
+  border-radius:50%;
+  background:#f01818;
+  color:white;
+  z-index:4;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:4px solid white;
+  box-shadow:0 4px 15px rgba(0,0,0,.25);
+}
+
+.goalMain{
+  font-size:clamp(18px,4vw,34px);
+  font-weight:900;
+}
+
+.goalSub{
+  font-size:clamp(8px,1.8vw,14px);
   margin-top:3px;
 }
 
-/* 起点 */
-
-.startZone{
+.airplane{
   position:absolute;
-  width:15%;
-  height:15%;
-  border-radius:16px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  z-index:4;
-  font-size:10px;
-  font-weight:800;
-  border:2px solid rgba(0,0,0,.08);
+  font-size:28px;
+  z-index:2;
+  pointer-events:none;
 }
-
-.startBlue{
-  left:6%;
-  top:7%;
-  background:#eaf3ff;
-  color:#007aff;
-}
-
-.startRed{
-  right:6%;
-  bottom:7%;
-  background:#fff0f0;
-  color:#ff3b30;
-}
-
-.startPlane{
-  font-size:25px;
-  line-height:1;
-  margin-bottom:2px;
-}
-
-/* 格子 */
-
-.routeCell{
-  position:absolute;
-  width:8.5%;
-  height:8.5%;
-  border-radius:8px;
-  border:1px solid #d1d1d6;
-  background:#f8f8fa;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  font-size:8px;
-  line-height:1.05;
-  padding:1px;
-  z-index:3;
-  color:#555;
-  font-weight:700;
-  overflow:hidden;
-}
-
-.routeCell.normal{
-  background:#f8f8fa;
-}
-
-.routeCell.rest{
-  background:#e9d7ff;
-  border-color:#af52de;
-  color:#6d2c93;
-}
-
-.routeCell.drink{
-  background:#fff1b8;
-  border-color:#ffcc00;
-  color:#806900;
-}
-
-.routeCell.back{
-  background:#ffe0de;
-  border-color:#ff3b30;
-  color:#c52219;
-}
-
-.routeCell.task{
-  background:#eaf3ff;
-  border-color:#007aff;
-  color:#005bb5;
-}
-
-.routeCell.fly{
-  background:#fff0a8;
-  border-color:#ffcc00;
-}
-
-.routeCell.current{
-  box-shadow:
-    0 0 0 3px rgba(0,122,255,.25);
-}
-
-/* 棋子 */
 
 .piece{
   position:absolute;
-  width:22px;
-  height:22px;
+  width:24px;
+  height:24px;
   border-radius:50%;
+  border:3px solid white;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
   color:white;
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:10px;
-  font-weight:800;
+  font-weight:900;
   z-index:10;
-  border:2px solid white;
-  box-shadow:
-    0 3px 7px rgba(0,0,0,.3);
   transition:
-    left .28s ease,
-    top .28s ease;
+    left .25s ease,
+    top .25s ease;
+  transform:translate(-50%,-50%);
 }
 
-.piece.blue{
-  background:#007aff;
+.piece.p0{
+  background:#237ac2;
 }
 
-.piece.red{
-  background:#ff3b30;
+.piece.p1{
+  background:#e33434;
 }
 
-.piece.finished{
-  box-shadow:
-    0 0 0 3px rgba(52,199,89,.25),
-    0 3px 7px rgba(0,0,0,.25);
+.bottomPanel{
+  width:min(620px,100%);
+  margin:10px auto 0;
 }
 
-/* 底部 */
-
-.gameFooter{
-  background:rgba(255,255,255,.94);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  border-top:1px solid rgba(0,0,0,.07);
-  padding:
-    7px
-    12px
-    calc(8px + var(--safeBottom));
+.diceArea{
+  background:white;
+  border-radius:18px;
+  padding:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,.08);
 }
 
-.playersBar{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-  margin-bottom:7px;
-}
-
-.playerMini{
-  background:#f2f2f7;
-  border-radius:11px;
-  padding:7px 9px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font-size:11px;
-}
-
-.playerMini strong{
-  font-size:12px;
-}
-
-.playerMini.active{
-  background:#eaf3ff;
-}
-
-.diceRow{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:13px;
+.statusText{
+  text-align:center;
+  font-size:13px;
+  color:#666;
+  min-height:20px;
 }
 
 .diceButton{
-  width:58px;
-  height:58px;
-  border-radius:15px;
-  background:white;
-  box-shadow:0 4px 12px rgba(0,0,0,.13);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-}
-
-.diceFace{
-  width:42px;
-  height:42px;
-  background:#1c1c1e;
+  width:75px;
+  height:75px;
+  margin:5px auto;
+  display:block;
+  border:0;
+  border-radius:18px;
+  background:#222;
   color:white;
-  border-radius:10px;
+  font-size:35px;
+  font-weight:900;
+  box-shadow:0 5px 14px rgba(0,0,0,.25);
+}
+
+.diceButton:disabled{
+  opacity:.45;
+}
+
+.skills{
   display:flex;
-  align-items:center;
   justify-content:center;
-  font-size:21px;
-  font-weight:800;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:8px;
 }
 
-.diceFace.rolling{
-  animation:shake .09s infinite;
-}
-
-@keyframes shake{
-  0%{transform:rotate(-7deg) scale(1)}
-  50%{transform:rotate(7deg) scale(1.08)}
-  100%{transform:rotate(-7deg) scale(1)}
-}
-
-.diceHint{
-  text-align:center;
-  color:var(--sub);
+.skill{
+  border:0;
+  border-radius:20px;
+  background:#635bce;
+  color:white;
+  padding:6px 10px;
   font-size:11px;
-  margin-top:4px;
 }
 
-/* 弹窗 */
+/* MODAL */
 
-.modalMask{
+.modalLayer{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.46);
+  background:rgba(0,0,0,.48);
   z-index:100;
   display:flex;
   align-items:flex-end;
@@ -589,113 +449,102 @@ button{
 }
 
 .modal{
-  width:min(440px,100%);
+  width:min(620px,100%);
   max-height:88vh;
   overflow:auto;
   background:white;
   border-radius:22px 22px 0 0;
-  padding:
-    20px
-    15px
-    calc(17px + var(--safeBottom));
-  animation:up .22s ease;
+  padding:20px;
 }
 
-@keyframes up{
-  from{
-    transform:translateY(40px);
-    opacity:.6;
-  }
-  to{
-    transform:translateY(0);
-    opacity:1;
-  }
+.modal.center{
+  align-self:center;
+  border-radius:22px;
+  margin:14px;
 }
 
 .modalTitle{
-  font-size:20px;
-  font-weight:800;
   text-align:center;
-  margin-bottom:8px;
+  font-size:21px;
+  font-weight:900;
+  margin-bottom:10px;
 }
 
-.modalText{
+.modalBody{
+  text-align:center;
+  line-height:1.65;
   font-size:15px;
-  line-height:1.55;
-  text-align:center;
-  margin:8px 0 15px;
+  margin-bottom:15px;
 }
 
-.modalButtons{
+.actions{
   display:flex;
   flex-direction:column;
   gap:8px;
 }
 
-.taskBox{
-  background:#f2f2f7;
-  border-radius:17px;
-  padding:18px;
-  text-align:center;
-  margin:10px 0 15px;
+.actionBtn{
+  width:100%;
+  border:0;
+  border-radius:13px;
+  padding:13px;
+  font-size:16px;
+  font-weight:700;
+  background:#e8e9ed;
 }
 
-.taskText{
-  font-size:18px;
-  font-weight:750;
-  line-height:1.45;
+.actionBtn.primary{
+  background:#147ef5;
+  color:white;
+}
+
+.timerBox{
+  margin:12px 0;
+  text-align:center;
 }
 
 .timer{
   font-size:54px;
-  font-weight:800;
-  letter-spacing:-2px;
-  margin:10px 0 3px;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
 }
 
-.timerLabel{
-  color:var(--sub);
-  font-size:12px;
-}
-
-.taskProgress{
-  width:100%;
-  height:7px;
-  border-radius:10px;
+.progress{
+  height:8px;
+  background:#e5e5e5;
+  border-radius:8px;
   overflow:hidden;
-  background:#e5e5ea;
-  margin-top:10px;
 }
 
-.taskProgressInner{
+.progressInner{
   height:100%;
   width:100%;
-  background:#007aff;
-  transition:width 1s linear;
+  background:#147ef5;
+  transition:width .2s linear;
 }
 
-.ruleText{
-  font-size:13px;
-  color:#555;
-  line-height:1.65;
-  text-align:left;
+.result{
+  text-align:center;
+  font-size:24px;
+  font-weight:900;
+  margin:10px 0 15px;
 }
 
 .toast{
   position:fixed;
-  top:calc(12% + var(--safeTop));
   left:50%;
+  top:16%;
   transform:translateX(-50%);
-  z-index:300;
-  background:rgba(28,28,30,.88);
+  background:rgba(0,0,0,.82);
   color:white;
-  padding:8px 14px;
   border-radius:18px;
-  font-size:12px;
+  padding:9px 15px;
+  font-size:13px;
+  z-index:300;
   opacity:0;
   pointer-events:none;
-  transition:opacity .2s;
-  max-width:88vw;
+  transition:.25s;
+  max-width:85%;
   text-align:center;
 }
 
@@ -703,8 +552,30 @@ button{
   opacity:1;
 }
 
-.hidden{
-  display:none!important;
+.ruleList{
+  padding-left:20px;
+  line-height:1.65;
+  font-size:14px;
+}
+
+.small{
+  color:#777;
+  font-size:12px;
+}
+
+@media(max-width:430px){
+  .boardWrap{
+    width:100%;
+  }
+
+  .board{
+    aspect-ratio:1.08;
+  }
+
+  .piece{
+    width:21px;
+    height:21px;
+  }
 }
 </style>
 </head>
@@ -713,528 +584,591 @@ button{
 
 <div id="app">
 
-  <!-- 设置页面 -->
-  <section id="setupPage" class="page active">
+<!-- ================= 开始页 ================= -->
 
-    <div class="container">
+<section id="homePage" class="page active">
+<div class="container">
 
-      <h1 class="logo">
-        情侣飞行棋
-        <small>原图玩法 · V1.0</small>
-      </h1>
+<h1>情侣飞行棋 V1.0</h1>
 
-      <div class="card">
+<div class="card">
+<div class="title">原始棋盘版</div>
 
-        <div class="bigTitle">
-          游戏设置
-        </div>
+<div class="desc">
+本版本按照你提供的《情侣飞行棋 V1.0（双人版）》棋盘思路制作。
+<br><br>
+棋子未出发时，骰子点数对应起点转盘效果；
+棋子出发后，落到哪个格子就执行哪个格子的任务；
+到达终点必须刚好点数。
+</div>
+</div>
 
-        <div class="sectionTitle">
-          玩家名字
-        </div>
+<div class="card">
+<div class="title">游戏流程</div>
 
-        <div class="nameRow">
+<ol class="ruleList">
+<li>填写两名玩家名字。</li>
+<li>选择每人棋子数量。</li>
+<li>玩家轮流掷骰子。</li>
+<li>棋子未出发时，骰子对应转盘效果。</li>
+<li>掷出6可以进入棋盘。</li>
+<li>进入棋盘后按照骰子点数前进。</li>
+<li>落格后触发对应任务。</li>
+<li>有时间的任务会自动倒计时。</li>
+<li>到达终点必须刚好点数。</li>
+<li>超过终点就按多余点数后退。</li>
+<li>全部棋子到达终点才算获胜。</li>
+</ol>
+</div>
 
-          <div class="nameBox">
+<button class="btn primary" onclick="openSetup()">
+开始游戏
+</button>
 
-            <div
-              id="avatar0"
-              class="avatar"
-              style="background:#007aff"
-            >
-              A
-            </div>
+</div>
+</section>
 
-            <input
-              id="name0"
-              class="nameInput"
-              maxlength="10"
-              value=""
-              placeholder="玩家1"
-            >
 
-          </div>
+<!-- ================= 设置页 ================= -->
 
-          <div class="nameBox">
+<section id="setupPage" class="page">
+<div class="container">
 
-            <div
-              id="avatar1"
-              class="avatar"
-              style="background:#ff3b30"
-            >
-              B
-            </div>
+<h1>游戏设置</h1>
 
-            <input
-              id="name1"
-              class="nameInput"
-              maxlength="10"
-              value=""
-              placeholder="玩家2"
-            >
+<div class="card">
 
-          </div>
+<div class="title">玩家信息</div>
 
-        </div>
+<div class="playerBox">
 
-      </div>
+<div class="player">
+<div class="avatar" id="avatar0"
+style="background:#237ac2">A</div>
 
+<input
+id="name0"
+class="nameInput"
+maxlength="10"
+value="玩家1"
+placeholder="玩家1名字">
+</div>
 
-      <div class="card">
+<div class="player">
+<div class="avatar" id="avatar1"
+style="background:#e33434">B</div>
 
-        <div class="sectionTitle">
-          每位玩家棋子数量
-        </div>
+<input
+id="name1"
+class="nameInput"
+maxlength="10"
+value="玩家2"
+placeholder="玩家2名字">
+</div>
 
-        <div
-          id="pieceCountSelect"
-          class="segment"
-        >
-          <button data-value="1">1个</button>
-          <button data-value="2">2个</button>
-          <button data-value="3">3个</button>
-          <button data-value="4" class="active">4个</button>
-        </div>
+</div>
+</div>
 
-      </div>
 
+<div class="card">
 
-      <div class="card">
+<div class="title">每人棋子数量</div>
 
-        <div class="sectionTitle">
-          本版本玩法
-        </div>
+<div class="segment" id="pieceSelector">
 
-        <ol class="infoList">
+<button class="active" data-value="1">1 个</button>
+<button data-value="2">2 个</button>
+<button data-value="3">3 个</button>
 
-          <li>按照原图飞行棋路线进行游戏</li>
-
-          <li>两个玩家分别从自己的飞机入口出发</li>
-
-          <li>骰子为1～6点</li>
-
-          <li>需要6点才能让棋子出发</li>
-
-          <li>掷出6后获得额外一次掷骰机会</li>
-
-          <li>撞到对方棋子时，对方棋子回到起点</li>
-
-          <li>图片中的任务格按照固定内容执行</li>
-
-          <li>有时间要求的任务自动倒计时</li>
-
-        </ol>
-
-      </div>
-
-
-      <button
-        id="startGameButton"
-        class="btn btnBlue"
-      >
-        开始游戏
-      </button>
-
-    </div>
-
-  </section>
-
-
-  <!-- 游戏页面 -->
-
-  <section id="gamePage" class="page">
-
-    <header class="gameHeader">
-
-      <div class="turnInfo">
-
-        <span
-          id="turnDot"
-          class="turnDot"
-          style="background:#007aff"
-        ></span>
-
-        <span id="turnText">
-          准备中
-        </span>
-
-      </div>
-
-      <div
-        id="roundText"
-        class="headerRound"
-      >
-        第1回合
-      </div>
-
-    </header>
-
-
-    <div class="gameMain">
-
-      <div class="boardArea">
-
-        <div id="board" class="board">
-
-          <div class="boardFrame"></div>
-
-          <!-- 左上飞机入口 -->
-
-          <div class="startZone startBlue">
-
-            <div class="startPlane">
-              ✈️
-            </div>
-
-            <div>
-              起点
-            </div>
-
-          </div>
-
-
-          <!-- 右下飞机入口 -->
-
-          <div class="startZone startRed">
-
-            <div class="startPlane">
-              ✈️
-            </div>
-
-            <div>
-              起点
-            </div>
-
-          </div>
-
-
-          <!-- 中央终点 -->
-
-          <div class="centerArea">
-
-            <div class="centerGoal">
-
-              <div>
-                终点
-                <small>FINISH</small>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <div class="gameFooter">
-
-        <div
-          id="playersBar"
-          class="playersBar"
-        ></div>
-
-
-        <div class="diceRow">
-
-          <button
-            id="diceButton"
-            class="diceButton"
-          >
-
-            <div
-              id="diceFace"
-              class="diceFace"
-            >
-              ?
-            </div>
-
-          </button>
-
-        </div>
-
-        <div
-          id="diceHint"
-          class="diceHint"
-        >
-          点击骰子
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
+</div>
 
 </div>
 
 
-<div
-  id="toast"
-  class="toast"
-></div>
+<div class="card">
+
+<div class="title">任务计时</div>
+
+<div class="desc">
+任务如果带有时间要求，开始任务后会自动倒计时。
+</div>
+
+</div>
 
 
-<div
-  id="modalRoot"
-></div>
+<div class="row">
+<button class="btn secondary" onclick="showPage('homePage')">
+返回
+</button>
+
+<button class="btn primary" onclick="startGame()">
+进入游戏
+</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- ================= 游戏页 ================= -->
+
+<section id="gamePage" class="page">
+
+<header class="gameHeader">
+
+<div class="turnInfo">
+<span class="turnDot" id="turnDot"></span>
+<span id="turnText">准备中</span>
+</div>
+
+<button
+onclick="gameSettings()"
+style="
+border:0;
+background:transparent;
+font-size:21px;
+">
+⚙️
+</button>
+
+</header>
+
+
+<div class="gameArea">
+
+<div class="boardWrap">
+
+<div class="board" id="board">
+
+<div class="center">
+<div class="centerTitle">
+情侣飞行棋
+</div>
+<div class="centerSub">
+双人版 · 原始棋盘玩法
+</div>
+</div>
+
+
+<div class="goal">
+<div class="goalMain">终点</div>
+<div class="goalSub">
+必须刚好到达
+</div>
+</div>
+
+
+<div class="airplane"
+style="left:39%;top:24%">
+✈️
+</div>
+
+<div class="airplane"
+style="left:57%;top:24%">
+✈️
+</div>
+
+<div class="airplane"
+style="left:48%;top:75%">
+✈️
+</div>
+
+
+<div id="track"></div>
+
+</div>
+
+</div>
+
+
+<div class="bottomPanel">
+
+<div class="diceArea">
+
+<div class="statusText" id="statusText">
+点击骰子开始
+</div>
+
+<button
+class="diceButton"
+id="diceButton"
+onclick="rollDice()">
+?
+</button>
+
+<div class="skills" id="skills"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast"></div>
 
 
 <script>
 
 /* =========================================================
-   游戏数据
+   基础数据
 ========================================================= */
 
-const GAME = {
+const COLORS = [
+  "#237ac2",
+  "#e33434"
+];
+
+const state = {
 
   players:[
     {
-      name:"",
-      color:"#007aff",
-      pieces:[]
+      name:"玩家1",
+      color:COLORS[0],
+      pieces:[],
+      skip:false
     },
+
     {
-      name:"",
-      color:"#ff3b30",
-      pieces:[]
+      name:"玩家2",
+      color:COLORS[1],
+      pieces:[],
+      skip:false
     }
   ],
 
-  pieceCount:4,
+  current:0,
 
-  currentPlayer:0,
-
-  round:1,
+  pieceCount:1,
 
   rolling:false,
 
   gameOver:false,
 
-  extraRoll:false,
+  waiting:false,
 
-  timer:null,
+  /*
+    40格环形轨道。
+    后续可以继续根据图片逐格微调。
+  */
+  totalCells:40,
 
-  timerSeconds:0,
+  tasks:[],
 
-  currentTask:null,
-
-  currentTaskPlayer:null
+  timer:null
 
 };
 
 
+/* =========================================================
+   图片中的出发前转盘
+========================================================= */
+
 /*
-  ---------------------------------------------------------
-  这里是“原图棋盘数据”。
+  这是“未出发”阶段。
 
-  注意：
+  玩家1/玩家2分别对应图片两侧转盘。
 
-  不使用之前的随机任务池。
-
-  每一个特殊格都是固定数据。
-
-  routeIndex = 游戏程序中的路线编号
-  label      = 棋盘显示文字
-  type       = 格子类型
-  task       = 任务内容
-  seconds    = 任务时间
-  move       = 特殊移动
-  ---------------------------------------------------------
+  这里保留图片中能够直接实现的内容。
 */
 
-const BOARD_DATA = [
+const START_WHEEL_0 = {
+
+  1:{
+    title:"喝一口",
+    type:"task"
+  },
+
+  2:{
+    title:"再摇一次",
+    type:"reroll"
+  },
+
+  3:{
+    title:"亲吻对方",
+    type:"task"
+  },
+
+  4:{
+    title:"喝一口",
+    type:"task"
+  },
+
+  5:{
+    title:"亲吻对方",
+    type:"task"
+  },
+
+  6:{
+    title:"进入棋盘",
+    type:"enter"
+  }
+
+};
+
+
+const START_WHEEL_1 = {
+
+  1:{
+    title:"亲吻对方",
+    type:"task"
+  },
+
+  2:{
+    title:"再摇一次",
+    type:"reroll"
+  },
+
+  3:{
+    title:"亲吻对方",
+    type:"task"
+  },
+
+  4:{
+    title:"喝一口",
+    type:"task"
+  },
+
+  5:{
+    title:"再摇一次",
+    type:"reroll"
+  },
+
+  6:{
+    title:"进入棋盘",
+    type:"enter"
+  }
+
+};
+
+
+/* =========================================================
+   棋盘任务
+========================================================= */
+
+/*
+  非露骨任务直接进入。
+  图片中的露骨内容不写成可执行性行为，
+  改成“亲密任务”占位。
+
+  这样后面可以继续修改成你希望的非露骨任务。
+*/
+
+const BOARD_TASKS = [
 
   {
-    label:"1",
+    text:"掷骰子",
     type:"normal"
   },
 
   {
-    label:"2",
-    type:"normal"
+    text:"下一轮休息",
+    type:"rest"
   },
 
   {
-    label:"3",
-    type:"normal"
+    text:"喝半杯",
+    type:"task"
   },
 
   {
-    label:"4",
-    type:"normal"
+    text:"亲密任务",
+    type:"timed",
+    time:10
   },
 
   {
-    label:"5",
-    type:"task",
-    task:"执行图片对应任务"
+    text:"舔耳10秒",
+    type:"timed",
+    time:10
   },
 
   {
-    label:"6",
-    type:"normal"
+    text:"喝一口",
+    type:"task"
   },
 
   {
-    label:"7",
-    type:"drink",
-    task:"喝半杯"
+    text:"喝半杯",
+    type:"task"
   },
 
   {
-    label:"8",
-    type:"normal"
+    text:"为对方脱一件衣物",
+    type:"intimate"
   },
 
   {
-    label:"9",
-    type:"normal"
+    text:"亲密任务",
+    type:"intimate"
   },
 
   {
-    label:"10",
-    type:"task",
-    task:"执行图片对应任务"
+    text:"亲吻30秒",
+    type:"timed",
+    time:30
   },
 
   {
-    label:"11",
-    type:"normal"
+    text:"喝半杯",
+    type:"task"
   },
 
   {
-    label:"12",
-    type:"back",
-    task:"后退3格",
-    move:-3
+    text:"后退3格并脱一件衣物",
+    type:"back3"
   },
 
   {
-    label:"13",
-    type:"normal"
+    text:"退回起点",
+    type:"start"
   },
 
   {
-    label:"14",
-    type:"rest",
-    task:"下一轮休息"
+    text:"特殊格：完成后继续",
+    type:"special"
   },
 
   {
-    label:"15",
-    type:"normal"
+    text:"下一轮休息",
+    type:"rest"
   },
 
   {
-    label:"16",
-    type:"task",
-    task:"为对方完成图片对应任务"
+    text:"喝半杯",
+    type:"task"
   },
 
   {
-    label:"17",
-    type:"normal"
+    text:"亲吻30秒",
+    type:"timed",
+    time:30
   },
 
   {
-    label:"18",
-    type:"drink",
-    task:"喝一杯"
+    text:"亲密任务",
+    type:"intimate"
   },
 
   {
-    label:"19",
-    type:"normal"
+    text:"喝半杯",
+    type:"task"
   },
 
   {
-    label:"20",
-    type:"normal"
+    text:"后退3格",
+    type:"back3"
   },
 
   {
-    label:"21",
-    type:"back",
-    task:"后退6格",
-    move:-6
+    text:"亲密任务",
+    type:"intimate"
   },
 
   {
-    label:"22",
-    type:"task",
-    task:"执行图片对应任务"
+    text:"喝半杯",
+    type:"task"
   },
 
   {
-    label:"23",
-    type:"normal"
+    text:"下一轮休息",
+    type:"rest"
   },
 
   {
-    label:"24",
-    type:"rest",
-    task:"下一轮休息"
+    text:"让对方从耳根开始亲吻到嘴角",
+    type:"timed",
+    time:30
   },
 
   {
-    label:"25",
-    type:"normal"
+    text:"喝半杯",
+    type:"task"
   },
 
   {
-    label:"26",
-    type:"task",
-    task:"执行图片对应任务"
+    text:"亲吻30秒",
+    type:"timed",
+    time:30
   },
 
   {
-    label:"27",
-    type:"normal"
+    text:"下一轮休息",
+    type:"rest"
   },
 
   {
-    label:"28",
-    type:"drink",
-    task:"喝半杯"
+    text:"亲密任务",
+    type:"intimate"
   },
 
   {
-    label:"29",
-    type:"normal"
+    text:"自己脱一件衣物",
+    type:"intimate"
   },
 
   {
-    label:"30",
-    type:"normal"
+    text:"打对方屁股3下",
+    type:"task"
   },
 
   {
-    label:"31",
-    type:"back",
-    task:"退回起点",
-    reset:true
+    text:"亲密任务",
+    type:"intimate"
   },
 
   {
-    label:"32",
-    type:"task",
-    task:"执行图片对应任务"
+    text:"后退6格并脱一件衣物",
+    type:"back6"
+  },
+
+  {
+    text:"喝半杯",
+    type:"task"
+  },
+
+  {
+    text:"下一轮休息",
+    type:"rest"
+  },
+
+  {
+    text:"亲密任务",
+    type:"intimate"
+  },
+
+  {
+    text:"自己指定一个地方让对方亲吻",
+    type:"timed",
+    time:10
+  },
+
+  {
+    text:"喝半杯",
+    type:"task"
+  },
+
+  {
+    text:"退回起点",
+    type:"start"
+  },
+
+  {
+    text:"亲密任务",
+    type:"intimate"
+  },
+
+  {
+    text:"终点",
+    type:"goal"
   }
 
 ];
-
-
-/*
-  路线数量。
-
-  使用固定路线，不再随机生成。
-
-  这是一个矩形环形飞行棋路线。
-*/
-
-const ROUTE_COUNT = BOARD_DATA.length;
 
 
 /* =========================================================
@@ -1248,145 +1182,110 @@ function $(id){
 
 function showPage(id){
 
-  document
-    .querySelectorAll(".page")
-    .forEach(page=>{
-      page.classList.remove("active");
-    });
+  document.querySelectorAll(".page")
+    .forEach(p=>p.classList.remove("active"));
 
   $(id).classList.add("active");
-
 }
 
-
-/* =========================================================
-   Toast
-========================================================= */
-
-let toastTimer=null;
 
 function toast(message){
 
-  const box=$("toast");
+  const el=$("toast");
 
-  box.textContent=message;
+  el.textContent=message;
 
-  box.classList.add("show");
+  el.classList.add("show");
 
-  clearTimeout(toastTimer);
+  clearTimeout(el._timer);
 
-  toastTimer=setTimeout(()=>{
+  el._timer=setTimeout(()=>{
+    el.classList.remove("show");
+  },1800);
+}
 
-    box.classList.remove("show");
 
-  },1900);
+function openSetup(){
+
+  showPage("setupPage");
 
 }
 
 
-/* =========================================================
-   名字
-========================================================= */
-
-$("name0").addEventListener("input",()=>{
-
-  const value=$("name0").value.trim();
-
-  $("avatar0").textContent=
-    value ? value.charAt(0) : "A";
-
+$("name0").addEventListener("input",e=>{
+  state.players[0].name=e.target.value||"玩家1";
+  $("avatar0").textContent=state.players[0].name[0];
 });
 
 
-$("name1").addEventListener("input",()=>{
-
-  const value=$("name1").value.trim();
-
-  $("avatar1").textContent=
-    value ? value.charAt(0) : "B";
-
+$("name1").addEventListener("input",e=>{
+  state.players[1].name=e.target.value||"玩家2";
+  $("avatar1").textContent=state.players[1].name[0];
 });
 
 
-/* =========================================================
-   棋子数量
-========================================================= */
+document.querySelectorAll("#pieceSelector button")
+.forEach(button=>{
 
-document
-  .querySelectorAll("#pieceCountSelect button")
-  .forEach(button=>{
+  button.addEventListener("click",()=>{
 
-    button.addEventListener("click",()=>{
+    document
+      .querySelectorAll("#pieceSelector button")
+      .forEach(x=>x.classList.remove("active"));
 
-      document
-        .querySelectorAll("#pieceCountSelect button")
-        .forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
 
-      button.classList.add("active");
-
-      GAME.pieceCount=
-        Number(button.dataset.value);
-
-    });
+    state.pieceCount=
+      Number(button.dataset.value);
 
   });
+
+});
 
 
 /* =========================================================
    开始游戏
 ========================================================= */
 
-$("startGameButton").addEventListener(
-  "click",
-  startGame
-);
-
-
 function startGame(){
 
-  const name0=
-    $("name0").value.trim() || "玩家1";
+  state.players[0].name=
+    $("name0").value.trim()||"玩家1";
 
-  const name1=
-    $("name1").value.trim() || "玩家2";
+  state.players[1].name=
+    $("name1").value.trim()||"玩家2";
 
-  GAME.players[0].name=name0;
+  state.current=0;
 
-  GAME.players[1].name=name1;
+  state.gameOver=false;
 
-  GAME.currentPlayer=0;
+  state.rolling=false;
 
-  GAME.round=1;
+  state.waiting=false;
 
-  GAME.rolling=false;
+  state.players.forEach(player=>{
 
-  GAME.gameOver=false;
-
-  GAME.extraRoll=false;
-
-  GAME.players.forEach(player=>{
+    player.skip=false;
 
     player.pieces=[];
 
     for(
       let i=0;
-      i<GAME.pieceCount;
+      i<state.pieceCount;
       i++
     ){
 
       player.pieces.push({
 
         /*
-          -1 = 起点基地
-          0 ~ ROUTE_COUNT-1 = 路线
-          ROUTE_COUNT = 进入终点
+          -1 = 尚未出发
+          0~39 = 棋盘位置
+          40 = 到达终点
         */
 
-        position:-1,
+        pos:-1,
 
-        finished:false,
-
-        skip:false
+        id:i
 
       });
 
@@ -1394,440 +1293,339 @@ function startGame(){
 
   });
 
+
+  state.tasks=BOARD_TASKS.map(x=>({...x}));
+
+
   buildBoard();
 
-  updatePlayersBar();
+  updatePieces();
 
   updateTurnUI();
 
   showPage("gamePage");
 
   toast(
-    GAME.players[0].name+
-    " 先手，掷出6才能出发"
+    state.players[0].name+
+    " 先手"
   );
 
 }
 
 
 /* =========================================================
-   棋盘
+   创建棋盘
 ========================================================= */
 
 function buildBoard(){
 
-  const board=$("board");
+  const track=$("track");
 
-  /*
-    删除旧格子
-  */
-
-  board
-    .querySelectorAll(".routeCell,.piece")
-    .forEach(el=>el.remove());
+  track.innerHTML="";
 
 
-  /*
-    计算矩形环路线位置。
+  const cells=state.totalCells;
 
-    8 × 8 外圈。
-  */
-
-  const points=[];
-
-  const size=8;
-
-  /*
-    上边
-  */
-
-  for(let x=1;x<=6;x++){
-
-    points.push({
-      x,
-      y:0
-    });
-
-  }
-
-
-  /*
-    右边
-  */
-
-  for(let y=1;y<=6;y++){
-
-    points.push({
-      x:7,
-      y
-    });
-
-  }
-
-
-  /*
-    下边
-  */
-
-  for(let x=6;x>=1;x--){
-
-    points.push({
-      x,
-      y:7
-    });
-
-  }
-
-
-  /*
-    左边
-  */
-
-  for(let y=6;y>=1;y--){
-
-    points.push({
-      x:0,
-      y
-    });
-
-  }
-
-
-  BOARD_DATA.forEach((data,index)=>{
-
-    const point=
-      points[index % points.length];
+  for(let i=0;i<cells;i++){
 
     const cell=
       document.createElement("div");
 
-    cell.className=
-      "routeCell "+data.type;
-
-    cell.dataset.index=index;
-
-    cell.textContent=
-      data.label;
+    cell.className="cell";
 
     /*
-      位置换算
+      四边布局
     */
 
-    const left=
-      7 +
-      (point.x / 7) * 86;
+    let x,y;
 
-    const top=
-      7 +
-      (point.y / 7) * 86;
+    const side=Math.floor(i/10);
 
-    cell.style.left=
-      left+"%";
+    const index=i%10;
 
-    cell.style.top=
-      top+"%";
+    if(side===0){
 
-    board.appendChild(cell);
+      x=5+index*10;
 
-  });
-
-
-  /*
-    创建棋子
-  */
-
-  GAME.players.forEach(
-    (player,playerIndex)=>{
-
-      player.pieces.forEach(
-        (piece,pieceIndex)=>{
-
-          const el=
-            document.createElement("div");
-
-          el.className=
-            "piece "+
-            (playerIndex===0?"blue":"red");
-
-          el.id=
-            "piece-"+playerIndex+
-            "-"+pieceIndex;
-
-          el.textContent=
-            pieceIndex+1;
-
-          board.appendChild(el);
-
-        }
-      );
+      y=0;
 
     }
-  );
+
+    else if(side===1){
+
+      x=95;
+
+      y=5+index*9.5;
+
+    }
+
+    else if(side===2){
+
+      x=95-index*10;
+
+      y=95;
+
+    }
+
+    else{
+
+      x=0;
+
+      y=95-index*9.5;
+
+    }
+
+    cell.style.left=x+"%";
+
+    cell.style.top=y+"%";
 
 
-  updatePieces();
+    const task=
+      state.tasks[i]||{text:"普通格",type:"normal"};
+
+    cell.textContent=
+      `${i+1}\n${task.text}`;
+
+
+    if(task.type==="rest"){
+      cell.classList.add("rest");
+    }
+
+    if(
+      task.type==="back3"||
+      task.type==="back6"||
+      task.type==="start"
+    ){
+      cell.classList.add("special");
+    }
+
+    if(
+      i>=24&&i<=31
+    ){
+      cell.classList.add("blue");
+    }
+
+    if(
+      i>=32&&i<=38
+    ){
+      cell.classList.add("yellow");
+    }
+
+    if(task.type==="start"){
+      cell.classList.add("red");
+    }
+
+    if(i===0){
+      cell.classList.add("start0");
+    }
+
+    if(i===20){
+      cell.classList.add("start1");
+    }
+
+
+    track.appendChild(cell);
+
+  }
 
 }
 
 
 /* =========================================================
-   获取路线坐标
+   棋子位置
 ========================================================= */
 
-function getRoutePoints(){
+function getCellPosition(pos){
 
-  const points=[];
+  const cells=state.totalCells;
 
-  for(let x=1;x<=6;x++){
+  const side=Math.floor(pos/10);
 
-    points.push({
-      x,
-      y:0
-    });
+  const index=pos%10;
 
-  }
+  let x,y;
 
-  for(let y=1;y<=6;y++){
+  if(side===0){
 
-    points.push({
-      x:7,
-      y
-    });
+    x=5+index*10;
+
+    y=0;
 
   }
 
-  for(let x=6;x>=1;x--){
+  else if(side===1){
 
-    points.push({
-      x,
-      y:7
-    });
+    x=95;
 
-  }
-
-  for(let y=6;y>=1;y--){
-
-    points.push({
-      x:0,
-      y
-    });
+    y=5+index*9.5;
 
   }
 
-  return points;
+  else if(side===2){
+
+    x=95-index*10;
+
+    y=95;
+
+  }
+
+  else{
+
+    x=0;
+
+    y=95-index*9.5;
+
+  }
+
+  return {x,y};
 
 }
 
 
-/* =========================================================
-   更新棋子位置
-========================================================= */
+function createPieceElement(pid,piece){
+
+  const el=
+    document.createElement("div");
+
+  el.className=
+    "piece p"+pid;
+
+  el.id=
+    `piece-${pid}-${piece.id}`;
+
+  el.textContent=
+    piece.id+1;
+
+  $("board").appendChild(el);
+
+  return el;
+
+}
+
 
 function updatePieces(){
 
-  const points=
-    getRoutePoints();
-
-  GAME.players.forEach(
-    (player,playerIndex)=>{
-
-      player.pieces.forEach(
-        (piece,pieceIndex)=>{
-
-          const el=
-            $("piece-"+
-              playerIndex+
-              "-"+
-              pieceIndex);
-
-          if(!el){
-            return;
-          }
+  document
+    .querySelectorAll(".piece")
+    .forEach(e=>e.remove());
 
 
-          /*
-            基地位置
-          */
+  state.players.forEach((player,pid)=>{
 
-          if(piece.position<0){
+    player.pieces.forEach(piece=>{
 
-            if(playerIndex===0){
+      const el=
+        createPieceElement(pid,piece);
 
-              el.style.left=
-                (12+
-                pieceIndex*7)+"%";
-
-              el.style.top=
-                "14%";
-
-            }else{
-
-              el.style.left=
-                (78-
-                pieceIndex*7)+"%";
-
-              el.style.top=
-                "86%";
-
-            }
-
-            return;
-
-          }
-
-
-          /*
-            终点
-          */
-
-          if(
-            piece.position>=ROUTE_COUNT ||
-            piece.finished
-          ){
-
-            const offset=
-              (pieceIndex-
-              (GAME.pieceCount-1)/2)*7;
-
-            el.style.left=
-              (50+offset)+"%";
-
-            el.style.top=
-              (50+offset)+"%";
-
-            el.classList.add("finished");
-
-            return;
-
-          }
-
-
-          const p=
-            points[
-              piece.position %
-              points.length
-            ];
-
-
-          const left=
-            7+
-            (p.x/7)*86+
-            1;
-
-          const top=
-            7+
-            (p.y/7)*86+
-            1;
-
-          /*
-            同一个玩家的多个棋子略微错开
-          */
-
-          const offset=
-            (pieceIndex-
-            (GAME.pieceCount-1)/2)*2.4;
-
-          el.style.left=
-            (left+offset)+"%";
-
-          el.style.top=
-            (top+offset)+"%";
-
-        }
+      setPiecePosition(
+        pid,
+        piece
       );
 
+    });
+
+  });
+
+}
+
+
+function setPiecePosition(pid,piece){
+
+  const el=
+    $(`piece-${pid}-${piece.id}`);
+
+  if(!el)return;
+
+
+  if(piece.pos<0){
+
+    /*
+      尚未出发：
+      放在自己的起点区域
+    */
+
+    if(pid===0){
+
+      el.style.left=
+        (7+piece.id*4)+"%";
+
+      el.style.top="50%";
+
+    }else{
+
+      el.style.left=
+        (93-piece.id*4)+"%";
+
+      el.style.top="50%";
+
     }
-  );
+
+    return;
+
+  }
+
+
+  if(piece.pos>=state.totalCells){
+
+    el.style.left="50%";
+
+    el.style.top=
+      (50+piece.id*5)+"%";
+
+    return;
+
+  }
+
+
+  const p=
+    getCellPosition(piece.pos);
+
+  /*
+    多棋子稍微错开
+  */
+
+  const offset=
+    (piece.id-
+    (state.pieceCount-1)/2)*2.4;
+
+  el.style.left=
+    (p.x+offset)+"%";
+
+  el.style.top=
+    (p.y+offset)+"%";
 
 }
 
 
 /* =========================================================
-   玩家信息栏
-========================================================= */
-
-function updatePlayersBar(){
-
-  const box=$("playersBar");
-
-  box.innerHTML="";
-
-
-  GAME.players.forEach(
-    (player,index)=>{
-
-      const finished=
-        player.pieces.filter(
-          p=>p.finished
-        ).length;
-
-      const div=
-        document.createElement("div");
-
-      div.className=
-        "playerMini "+
-        (index===GAME.currentPlayer
-          ?"active":"");
-
-      div.innerHTML=`
-
-        <div>
-
-          <span
-            style="
-              display:inline-block;
-              width:8px;
-              height:8px;
-              border-radius:50%;
-              background:${player.color};
-              margin-right:4px;
-            "
-          ></span>
-
-          <strong>
-            ${escapeHtml(player.name)}
-          </strong>
-
-        </div>
-
-        <span>
-          ${finished}/${GAME.pieceCount}
-        </span>
-
-      `;
-
-      box.appendChild(div);
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   回合 UI
+   回合UI
 ========================================================= */
 
 function updateTurnUI(){
 
   const player=
-    GAME.players[
-      GAME.currentPlayer
-    ];
+    state.players[state.current];
 
   $("turnDot").style.background=
     player.color;
 
   $("turnText").textContent=
-    player.name+
-    " 的回合";
+    `${player.name} 的回合`;
 
-  $("roundText").textContent=
-    "第"+
-    GAME.round+
-    "回合";
+  $("statusText").textContent=
+    player.skip
+      ? "本回合将被跳过"
+      : "点击骰子";
 
-  updatePlayersBar();
+}
+
+
+function nextTurn(){
+
+  state.current=
+    state.current===0?1:0;
+
+  updateTurnUI();
 
 }
 
@@ -1836,108 +1634,81 @@ function updateTurnUI(){
    骰子
 ========================================================= */
 
-$("diceButton").addEventListener(
-  "click",
-  rollDice
-);
-
-
 function rollDice(){
 
   if(
-    GAME.rolling ||
-    GAME.gameOver
+    state.rolling||
+    state.gameOver||
+    state.waiting
   ){
     return;
   }
 
+
   const player=
-    GAME.players[
-      GAME.currentPlayer
-    ];
+    state.players[state.current];
 
 
   /*
-    如果这个玩家上一轮因为特殊格
-    被要求休息
+    休息效果
   */
 
-  if(
-    player.pieces.every(
-      p=>p.skip
-    )
-  ){
+  if(player.skip){
 
-    player.pieces.forEach(
-      p=>p.skip=false
-    );
+    player.skip=false;
 
     toast(
       player.name+
-      " 本回合休息"
+      " 本轮休息"
     );
 
-    switchPlayer();
+    nextTurn();
 
     return;
 
   }
 
 
-  GAME.rolling=true;
+  state.rolling=true;
 
   $("diceButton").disabled=true;
-
-  $("diceFace")
-    .classList.add("rolling");
 
 
   let count=0;
 
-
   const interval=
     setInterval(()=>{
 
-      const random=
-        1+
-        Math.floor(
-          Math.random()*6
-        );
+      const n=
+        Math.floor(Math.random()*6)+1;
 
-      $("diceFace").textContent=
-        random;
+      $("diceButton").textContent=n;
 
       count++;
 
-      if(count>=11){
+      if(count>=10){
 
         clearInterval(interval);
 
-        $("diceFace")
-          .classList.remove("rolling");
+        const final=
+          Math.floor(Math.random()*6)+1;
 
-        const result=
-          1+
-          Math.floor(
-            Math.random()*6
-          );
-
-        $("diceFace").textContent=
-          result;
+        $("diceButton").textContent=
+          final;
 
         setTimeout(()=>{
 
-          GAME.rolling=false;
+          state.rolling=false;
 
           $("diceButton").disabled=false;
 
-          handleDiceResult(result);
+          handleDice(final);
 
-        },280);
+        },300);
 
       }
 
-    },65);
+    },70);
 
 }
 
@@ -1946,109 +1717,32 @@ function rollDice(){
    骰子结果
 ========================================================= */
 
-function handleDiceResult(value){
+function handleDice(number){
 
   const player=
-    GAME.players[
-      GAME.currentPlayer
-    ];
-
-
-  toast(
-    player.name+
-    " 掷出了 "+
-    value
-  );
+    state.players[state.current];
 
 
   /*
-    找可移动棋子
+    找一个未出发棋子
   */
 
-  const movable=[];
-
-
-  player.pieces.forEach(
-    (piece,index)=>{
-
-      if(piece.finished){
-        return;
-      }
-
-
-      /*
-        起点必须6
-      */
-
-      if(piece.position<0){
-
-        if(value===6){
-          movable.push(index);
-        }
-
-        return;
-
-      }
-
-
-      /*
-        正常移动
-      */
-
-      movable.push(index);
-
-    }
-  );
-
-
-  if(movable.length===0){
-
-    /*
-      6也没有棋子？
-      说明当前玩家没有可出的棋子。
-
-      但仍然按照6的规则获得额外骰子。
-    */
-
-    if(value===6){
-
-      GAME.extraRoll=true;
-
-      $("diceHint").textContent=
-        "6点！再掷一次";
-
-      setTimeout(()=>{
-
-        GAME.rolling=false;
-
-      },300);
-
-      return;
-
-    }
-
-
-    setTimeout(()=>{
-
-      switchPlayer();
-
-    },650);
-
-    return;
-
-  }
+  const notStarted=
+    player.pieces.filter(
+      p=>p.pos<0
+    );
 
 
   /*
-    一个可以动
+    如果还有未出发棋子，
+    优先执行出发前转盘
   */
 
-  if(movable.length===1){
+  if(notStarted.length>0){
 
-    movePiece(
-      GAME.currentPlayer,
-      movable[0],
-      value
+    handleStartWheel(
+      state.current,
+      number
     );
 
     return;
@@ -2057,13 +1751,179 @@ function handleDiceResult(value){
 
 
   /*
-    多个棋子可动
+    所有棋子都已出发，
+    正常移动
   */
 
-  showPieceSelector(
-    movable,
-    value
+  choosePieceToMove(number);
+
+}
+
+
+/* =========================================================
+   出发前转盘
+========================================================= */
+
+function handleStartWheel(pid,number){
+
+  const wheel=
+    pid===0
+      ? START_WHEEL_0
+      : START_WHEEL_1;
+
+  const result=
+    wheel[number];
+
+
+  if(!result)return;
+
+
+  if(result.type==="enter"){
+
+    const piece=
+      state.players[pid]
+      .pieces
+      .find(p=>p.pos<0);
+
+
+    if(!piece){
+
+      choosePieceToMove(number);
+
+      return;
+
+    }
+
+
+    showModal({
+
+      title:"进入棋盘",
+
+      body:
+        `<b>${state.players[pid].name}</b><br><br>
+        骰子点数：${number}<br>
+        <strong>可以进入棋盘</strong>`,
+
+      actions:[
+        {
+          text:"进入棋盘",
+          primary:true,
+          fn:()=>{
+
+            enterBoard(pid,piece);
+
+          }
+        }
+      ]
+
+    });
+
+    return;
+
+  }
+
+
+  if(result.type==="reroll"){
+
+    showModal({
+
+      title:"再摇一次",
+
+      body:
+        `骰子点数：${number}<br><br>
+        根据出发前转盘效果，<strong>再摇一次</strong>。`,
+
+      actions:[
+        {
+          text:"继续掷骰子",
+          primary:true,
+          fn:()=>{
+            state.waiting=false;
+            updateTurnUI();
+          }
+        }
+      ]
+
+    });
+
+    return;
+
+  }
+
+
+  /*
+    普通转盘任务
+  */
+
+  showModal({
+
+    title:"出发前转盘",
+
+    body:
+      `<strong>${result.title}</strong><br><br>
+      骰子点数：${number}`,
+
+    actions:[
+      {
+        text:"完成",
+        primary:true,
+        fn:()=>{
+
+          /*
+            出发前任务完成后，
+            不自动出发。
+            下一次继续按转盘规则。
+          */
+
+          nextTurn();
+
+        }
+      }
+    ]
+
+  });
+
+}
+
+
+/* =========================================================
+   进入棋盘
+========================================================= */
+
+function enterBoard(pid,piece){
+
+  /*
+    玩家0从0进入
+    玩家1从20进入
+  */
+
+  piece.pos=
+    pid===0
+      ? 0
+      : Math.floor(state.totalCells/2);
+
+
+  updatePieces();
+
+  toast(
+    state.players[pid].name+
+    " 的棋子"+(piece.id+1)+
+    " 已进入棋盘"
   );
+
+
+  /*
+    进入后也要触发起始格
+  */
+
+  setTimeout(()=>{
+
+    triggerCell(
+      pid,
+      piece
+    );
+
+  },400);
 
 }
 
@@ -2072,345 +1932,122 @@ function handleDiceResult(value){
    选择棋子
 ========================================================= */
 
-function showPieceSelector(
-  movable,
-  dice
-){
+function choosePieceToMove(number){
 
   const player=
-    GAME.players[
-      GAME.currentPlayer
-    ];
+    state.players[state.current];
 
 
-  const buttons=
-    movable.map(index=>({
+  const movable=
+    player.pieces
+    .map((piece,index)=>{
 
-      text:
-        "棋子 "+
-        (index+1)+
-        " · "+
-        (
-          player.pieces[index].position<0
-          ?"起点"
-          :"第"+
-           (player.pieces[index].position+1)+
-           "格"
-        ),
-
-      action:()=>{
-
-        closeModal();
-
-        movePiece(
-          GAME.currentPlayer,
-          index,
-          dice
-        );
-
+      if(piece.pos<0){
+        return null;
       }
 
-    }));
+      return {
+        piece,
+        index
+      };
+
+    })
+    .filter(Boolean);
 
 
-  showModal(
-    "选择棋子",
-    "请选择本次要移动的棋子",
-    buttons
-  );
+  if(movable.length===0){
 
-}
+    toast("没有可以移动的棋子");
 
+    nextTurn();
 
-/* =========================================================
-   移动棋子
-========================================================= */
+    return;
 
-function movePiece(
-  playerIndex,
-  pieceIndex,
-  dice
-){
-
-  const player=
-    GAME.players[playerIndex];
-
-  const piece=
-    player.pieces[pieceIndex];
+  }
 
 
-  /*
-    6出发
-  */
+  if(movable.length===1){
 
-  if(piece.position<0){
-
-    if(dice!==6){
-
-      toast("需要掷出6才能出发");
-
-      return;
-
-    }
-
-    /*
-      玩家0从0号路线出发
-      玩家1从路线相对位置出发
-    */
-
-    if(playerIndex===0){
-
-      piece.position=0;
-
-    }else{
-
-      piece.position=
-        Math.floor(
-          ROUTE_COUNT/2
-        );
-
-    }
-
-    toast(
-      player.name+
-      " 的棋子 "+
-      (pieceIndex+1)+
-      " 出发了"
+    movePiece(
+      state.current,
+      movable[0].piece,
+      number
     );
 
-
-  }else{
-
-    /*
-      正常移动
-    */
-
-    const target=
-      piece.position+dice;
-
-
-    /*
-      到达终点
-
-      如果超过终点，
-      使用反弹式回退。
-    */
-
-    if(
-      target>=ROUTE_COUNT
-    ){
-
-      const overflow=
-        target-
-        ROUTE_COUNT;
-
-      if(overflow===0){
-
-        piece.position=
-          ROUTE_COUNT;
-
-        piece.finished=true;
-
-      }else{
-
-        piece.position=
-          ROUTE_COUNT-
-          overflow;
-
-      }
-
-    }else{
-
-      piece.position=
-        target;
-
-    }
-
-  }
-
-
-  updatePieces();
-
-  updatePlayersBar();
-
-
-  /*
-    检查是否胜利
-  */
-
-  if(
-    player.pieces.every(
-      p=>p.finished
-    )
-  ){
-
-    endGame(playerIndex);
-
     return;
 
   }
 
 
-  /*
-    处理落点
-  */
+  showModal({
 
-  if(
-    piece.finished
-  ){
+    title:"选择棋子",
 
-    afterMove(dice);
+    body:
+      `骰子点数：${number}<br>
+      请选择要移动的棋子。`,
 
-    return;
+    actions:
+      movable.map(item=>({
 
-  }
+        text:
+          `棋子 ${item.piece.id+1}
+          · 当前第 ${item.piece.pos+1} 格`,
 
+        primary:false,
 
-  handleLanding(
-    playerIndex,
-    pieceIndex,
-    dice
-  );
+        fn:()=>{
 
-}
+          movePiece(
+            state.current,
+            item.piece,
+            number
+          );
 
-
-/* =========================================================
-   落地处理
-========================================================= */
-
-function handleLanding(
-  playerIndex,
-  pieceIndex,
-  dice
-){
-
-  const player=
-    GAME.players[playerIndex];
-
-  const piece=
-    player.pieces[pieceIndex];
-
-
-  if(piece.position<0){
-
-    afterMove(dice);
-
-    return;
-
-  }
-
-
-  const data=
-    BOARD_DATA[
-      piece.position %
-      BOARD_DATA.length
-    ];
-
-
-  /*
-    撞棋子
-  */
-
-  checkCollision(
-    playerIndex,
-    pieceIndex
-  );
-
-
-  /*
-    再处理特殊格
-  */
-
-  if(!data){
-
-    afterMove(dice);
-
-    return;
-
-  }
-
-
-  if(data.type==="normal"){
-
-    afterMove(dice);
-
-    return;
-
-  }
-
-
-  if(data.type==="rest"){
-
-    player.pieces.forEach(
-      p=>{
-        /*
-          按图片里的“下一轮休息”
-          作用于当前棋子
-        */
-      }
-    );
-
-    piece.skip=true;
-
-    showModal(
-      "休息",
-      data.task ||
-      "下一轮休息",
-      [
-        {
-          text:"知道了",
-          primary:true,
-          action:()=>{
-
-            closeModal();
-
-            afterMove(dice);
-
-          }
         }
-      ]
-    );
 
-    return;
+      }))
 
-  }
+  });
+
+}
 
 
-  if(data.type==="back"){
+/* =========================================================
+   飞行棋移动
+========================================================= */
 
-    if(data.reset){
+function movePiece(pid,piece,steps){
 
-      piece.position=-1;
+  const player=
+    state.players[pid];
 
-      toast(
-        player.name+
-        " 的棋子退回起点"
-      );
 
-    }else{
+  const from=
+    piece.pos;
 
-      piece.position=
-        Math.max(
-          0,
-          piece.position+
-          (data.move||0)
-        );
 
-      toast(
-        data.task||
-        "特殊移动"
-      );
+  const target=
+    from+steps;
 
-    }
+
+  /*
+    精确到终点
+  */
+
+  if(target===state.totalCells){
+
+    piece.pos=
+      state.totalCells;
 
     updatePieces();
 
-    setTimeout(()=>{
+    toast(
+      `棋子 ${piece.id+1} 刚好到达终点！`
+    );
 
-      afterMove(dice);
 
-    },500);
+    checkWin(pid);
 
     return;
 
@@ -2418,348 +2055,492 @@ function handleLanding(
 
 
   /*
-    任务 / 喝酒 / 飞行
+    超过终点：
+    多余点数 = target - total
+    从终点往回退同样数量
   */
 
-  if(
-    data.type==="task" ||
-    data.type==="drink" ||
-    data.type==="fly"
-  ){
+  if(target>state.totalCells){
 
-    startTask(
-      playerIndex,
-      pieceIndex,
-      data,
-      dice
+    const extra=
+      target-state.totalCells;
+
+    piece.pos=
+      state.totalCells-extra;
+
+    updatePieces();
+
+    toast(
+      `超过终点 ${extra} 点，向后退 ${extra} 格`
     );
 
-    return;
 
-  }
+    setTimeout(()=>{
 
-
-  afterMove(dice);
-
-}
-
-
-/* =========================================================
-   撞子
-========================================================= */
-
-function checkCollision(
-  playerIndex,
-  pieceIndex
-){
-
-  const player=
-    GAME.players[playerIndex];
-
-  const piece=
-    player.pieces[pieceIndex];
-
-
-  if(
-    piece.position<0 ||
-    piece.finished
-  ){
-    return;
-  }
-
-
-  GAME.players.forEach(
-    (other,otherIndex)=>{
-
-      if(
-        otherIndex===
-        playerIndex
-      ){
-        return;
-      }
-
-
-      other.pieces.forEach(
-        (otherPiece,otherPieceIndex)=>{
-
-          if(
-            otherPiece.position===
-            piece.position &&
-            otherPiece.position>=0 &&
-            !otherPiece.finished
-          ){
-
-            otherPiece.position=-1;
-
-            toast(
-              player.name+
-              " 击中了 "+
-              other.name+
-              " 的棋子"+
-              (otherPieceIndex+1)+
-              "！"
-            );
-
-          }
-
-        }
+      triggerCell(
+        pid,
+        piece
       );
 
-    }
-  );
+    },400);
 
+    return;
+
+  }
+
+
+  /*
+    正常前进
+  */
+
+  piece.pos=
+    target;
 
   updatePieces();
 
+
+  /*
+    检查是否吃到对方棋子
+  */
+
+  checkCapture(pid,piece);
+
+
+  setTimeout(()=>{
+
+    triggerCell(
+      pid,
+      piece
+    );
+
+  },400);
+
 }
 
 
 /* =========================================================
-   任务
+   吃子
 ========================================================= */
 
-function startTask(
-  playerIndex,
-  pieceIndex,
-  data,
-  dice
-){
+function checkCapture(pid,piece){
 
-  GAME.currentTask={
-    playerIndex,
-    pieceIndex,
-    data,
-    dice
-  };
-
-  GAME.currentTaskPlayer=
-    GAME.players[playerIndex];
+  if(
+    piece.pos<0||
+    piece.pos>=state.totalCells
+  ){
+    return;
+  }
 
 
-  /*
-    目前图片中能明确识别到
-    的固定任务时间。
-
-    如果没有 seconds，
-    就是不计时任务。
-  */
-
-  const seconds=
-    Number(data.seconds||0);
+  const enemy=
+    pid===0?1:0;
 
 
-  const body=`
+  state.players[enemy]
+    .pieces
+    .forEach(enemyPiece=>{
 
-    <div class="taskBox">
+      if(
+        enemyPiece.pos===
+        piece.pos
+      ){
 
-      <div class="taskText">
-        ${escapeHtml(
-          data.task||
-          "完成图片中的任务"
-        )}
+        enemyPiece.pos=-1;
+
+        toast(
+          `${state.players[pid].name}
+          吃掉了对方棋子 ${enemyPiece.id+1}`
+        );
+
+        updatePieces();
+
+      }
+
+    });
+
+}
+
+
+/* =========================================================
+   落格任务
+========================================================= */
+
+function triggerCell(pid,piece){
+
+  if(state.gameOver){
+    return;
+  }
+
+
+  if(piece.pos>=state.totalCells){
+
+    checkWin(pid);
+
+    return;
+
+  }
+
+
+  const task=
+    state.tasks[piece.pos];
+
+
+  if(!task){
+
+    nextTurn();
+
+    return;
+
+  }
+
+
+  switch(task.type){
+
+    case"rest":
+
+      state.players[pid].skip=true;
+
+      showModal({
+
+        title:"下一轮休息",
+
+        body:
+          `你落到了第 ${piece.pos+1} 格。<br><br>
+          <strong>下一轮休息。</strong>`,
+
+        actions:[
+          {
+            text:"知道了",
+            primary:true,
+            fn:()=>{
+
+              nextTurn();
+
+            }
+          }
+        ]
+
+      });
+
+      break;
+
+
+    case"back3":
+
+      showModal({
+
+        title:"后退3格",
+
+        body:
+          "按照棋盘格效果，后退3格。",
+
+        actions:[
+          {
+            text:"执行",
+            primary:true,
+            fn:()=>{
+
+              piece.pos=
+                Math.max(
+                  0,
+                  piece.pos-3
+                );
+
+              updatePieces();
+
+              setTimeout(
+                ()=>triggerCell(pid,piece),
+                300
+              );
+
+            }
+          }
+        ]
+
+      });
+
+      break;
+
+
+    case"back6":
+
+      showModal({
+
+        title:"后退6格",
+
+        body:
+          "按照棋盘格效果，后退6格。",
+
+        actions:[
+          {
+            text:"执行",
+            primary:true,
+            fn:()=>{
+
+              piece.pos=
+                Math.max(
+                  0,
+                  piece.pos-6
+                );
+
+              updatePieces();
+
+              setTimeout(
+                ()=>triggerCell(pid,piece),
+                300
+              );
+
+            }
+          }
+        ]
+
+      });
+
+      break;
+
+
+    case"start":
+
+      showModal({
+
+        title:"退回起点",
+
+        body:
+          "棋盘效果：退回自己的起点。",
+
+        actions:[
+          {
+            text:"执行",
+            primary:true,
+            fn:()=>{
+
+              piece.pos=
+                pid===0
+                  ? 0
+                  : Math.floor(
+                      state.totalCells/2
+                    );
+
+              updatePieces();
+
+              nextTurn();
+
+            }
+          }
+        ]
+
+      });
+
+      break;
+
+
+    case"timed":
+
+      startTimedTask(
+        pid,
+        piece,
+        task
+      );
+
+      break;
+
+
+    case"goal":
+
+      checkWin(pid);
+
+      break;
+
+
+    default:
+
+      showTask(
+        pid,
+        piece,
+        task
+      );
+
+      break;
+
+  }
+
+}
+
+
+/* =========================================================
+   普通任务
+========================================================= */
+
+function showTask(pid,piece,task){
+
+  showModal({
+
+    title:"任务",
+
+    body:
+      `<strong>${task.text}</strong>`,
+
+    actions:[
+      {
+        text:"完成",
+        primary:true,
+        fn:()=>{
+
+          nextTurn();
+
+        }
+      },
+
+      {
+        text:"暂不完成",
+        primary:false,
+        fn:()=>{
+
+          nextTurn();
+
+        }
+      }
+    ]
+
+  });
+
+}
+
+
+/* =========================================================
+   计时任务
+========================================================= */
+
+function startTimedTask(pid,piece,task){
+
+  let remaining=
+    Number(task.time)||10;
+
+  const total=
+    remaining;
+
+
+  state.waiting=true;
+
+
+  const modalId=
+    "timerModal";
+
+
+  const root=
+    document.createElement("div");
+
+  root.className=
+    "modalLayer";
+
+  root.id=
+    modalId;
+
+
+  root.innerHTML=`
+
+    <div class="modal center">
+
+      <div class="modalTitle">
+        任务开始
       </div>
 
-      ${
-        seconds>0
-        ?
-        `
-          <div
-            id="taskTimer"
-            class="timer"
-          >
-            ${seconds}
-          </div>
+      <div class="modalBody">
+        <strong>${task.text}</strong>
+      </div>
 
-          <div class="timerLabel">
-            秒
-          </div>
+      <div class="timerBox">
 
-          <div class="taskProgress">
-            <div
-              id="taskProgress"
-              class="taskProgressInner"
-            ></div>
-          </div>
-        `
-        :
-        `
+        <div class="timer"
+             id="timerNumber">
+          ${remaining}
+        </div>
+
+        <div class="progress">
           <div
-            style="
-              color:#8e8e93;
-              font-size:12px;
-              margin-top:8px;
-            "
-          >
-            完成任务后点击完成
+            class="progressInner"
+            id="timerProgress">
           </div>
-        `
-      }
+        </div>
+
+      </div>
+
+      <div class="small">
+        倒计时开始后自动计时
+      </div>
 
     </div>
   `;
 
 
-  const buttons=[];
+  document.body.appendChild(root);
 
 
-  /*
-    有计时要求
-  */
-
-  if(seconds>0){
-
-    buttons.push({
-
-      text:"开始任务",
-
-      primary:true,
-
-      action:()=>{
-
-        startTaskTimer(
-          seconds
-        );
-
-      }
-
-    });
-
-  }else{
-
-    buttons.push({
-
-      text:"任务完成",
-
-      primary:true,
-
-      action:()=>{
-
-        finishTask();
-
-      }
-
-    });
-
-  }
-
-
-  buttons.push({
-
-    text:"暂不完成",
-
-    action:()=>{
-
-      stopTaskTimer();
-
-      closeModal();
-
-      afterMove(dice);
-
-    }
-
-  });
-
-
-  showModal(
-    "任务",
-    body,
-    buttons
-  );
-
-}
-
-
-/* =========================================================
-   计时器
-========================================================= */
-
-function startTaskTimer(seconds){
-
-  stopTaskTimer();
-
-
-  GAME.timerSeconds=seconds;
-
-
-  const timerEl=
-    $("taskTimer");
-
-  const progress=
-    $("taskProgress");
-
-
-  if(timerEl){
-
-    timerEl.textContent=
-      seconds;
-
-  }
-
-
-  if(progress){
-
-    progress.style.width=
-      "100%";
-
-  }
-
-
-  /*
-    找到按钮并改成“进行中”
-  */
-
-  const modalButtons=
-    document.querySelectorAll(
-      ".modal .btn"
-    );
-
-
-  if(modalButtons.length>0){
-
-    modalButtons[0].textContent=
-      "任务进行中…";
-
-    modalButtons[0].disabled=true;
-
-  }
-
-
-  GAME.timer=
+  state.timer=
     setInterval(()=>{
 
-      GAME.timerSeconds--;
+      remaining--;
 
-      if(timerEl){
+      const number=
+        document.getElementById(
+          "timerNumber"
+        );
 
-        timerEl.textContent=
-          GAME.timerSeconds;
+      const progress=
+        document.getElementById(
+          "timerProgress"
+        );
 
+
+      if(number){
+        number.textContent=
+          Math.max(remaining,0);
       }
 
 
       if(progress){
 
-        const percent=
+        progress.style.width=
           Math.max(
             0,
-            GAME.timerSeconds/
-            seconds*
-            100
-          );
-
-        progress.style.width=
-          percent+"%";
+            remaining/total*100
+          )+"%";
 
       }
 
 
-      if(
-        GAME.timerSeconds<=0
-      ){
+      if(remaining<=0){
 
-        stopTaskTimer();
+        clearInterval(state.timer);
 
-        taskTimerFinished();
+        state.timer=null;
+
+        root.remove();
+
+        state.waiting=false;
+
+
+        showModal({
+
+          title:"时间结束",
+
+          body:
+            `<strong>${task.text}</strong><br><br>
+            倒计时已经结束。`,
+
+          actions:[
+            {
+              text:"完成任务，继续",
+              primary:true,
+              fn:()=>{
+
+                nextTurn();
+
+              }
+            }
+          ]
+
+        });
 
       }
 
@@ -2769,274 +2550,56 @@ function startTaskTimer(seconds){
 
 
 /* =========================================================
-   计时结束
+   胜利判断
 ========================================================= */
 
-function taskTimerFinished(){
-
-  /*
-    重新生成完成按钮
-  */
-
-  const modal=
-    document.querySelector(
-      ".modal"
-    );
-
-  if(!modal){
-    return;
-  }
-
-
-  const buttons=
-    modal.querySelectorAll(
-      ".modalButtons .btn"
-    );
-
-
-  if(buttons.length>0){
-
-    buttons[0].disabled=false;
-
-    buttons[0].textContent=
-      "完成任务";
-
-    buttons[0].onclick=()=>{
-
-      finishTask();
-
-    };
-
-  }
-
-
-  const timer=
-    $("taskTimer");
-
-  if(timer){
-
-    timer.textContent=
-      "00";
-
-  }
-
-
-  toast("时间到！任务计时结束");
-
-}
-
-
-/* =========================================================
-   完成任务
-========================================================= */
-
-function finishTask(){
-
-  stopTaskTimer();
-
-  closeModal();
-
-  const task=
-    GAME.currentTask;
-
-  if(!task){
-
-    afterMove(0);
-
-    return;
-
-  }
-
-
-  /*
-    完成后继续游戏
-  */
-
-  GAME.currentTask=null;
-
-  setTimeout(()=>{
-
-    afterMove(
-      task.dice
-    );
-
-  },250);
-
-}
-
-
-/* =========================================================
-   停止计时
-========================================================= */
-
-function stopTaskTimer(){
-
-  if(GAME.timer){
-
-    clearInterval(
-      GAME.timer
-    );
-
-    GAME.timer=null;
-
-  }
-
-}
-
-
-/* =========================================================
-   移动结束
-========================================================= */
-
-function afterMove(dice){
-
-  if(GAME.gameOver){
-    return;
-  }
-
-
-  /*
-    掷出6：
-    额外再掷一次
-  */
-
-  if(dice===6){
-
-    GAME.extraRoll=true;
-
-    $("diceHint").textContent=
-      "掷出6！获得额外一次机会";
-
-    updateTurnUI();
-
-    toast(
-      GAME.players[
-        GAME.currentPlayer
-      ].name+
-      " 可以再掷一次"
-    );
-
-    return;
-
-  }
-
-
-  GAME.extraRoll=false;
-
-  switchPlayer();
-
-}
-
-
-/* =========================================================
-   换人
-========================================================= */
-
-function switchPlayer(){
-
-  GAME.currentPlayer=
-    GAME.currentPlayer===0
-      ?1
-      :0;
-
-  GAME.round++;
+function checkWin(pid){
 
   const player=
-    GAME.players[
-      GAME.currentPlayer
-    ];
+    state.players[pid];
 
 
-  /*
-    检查是否休息
-  */
-
-  if(
-    player.pieces.some(
-      p=>p.skip
-    )
-  ){
-
-    player.pieces.forEach(
-      p=>{
-        p.skip=false;
-      }
-    );
-
-    toast(
-      player.name+
-      " 本回合休息"
+  const allFinished=
+    player.pieces.every(
+      p=>p.pos>=state.totalCells
     );
 
 
-    setTimeout(()=>{
+  if(!allFinished){
 
-      switchPlayer();
+    /*
+      还有棋子没到终点
+    */
 
-    },700);
-
+    nextTurn();
 
     return;
 
   }
 
 
-  $("diceFace").textContent="?";
-
-  $("diceHint").textContent=
-    "点击骰子";
-
-  updateTurnUI();
-
-}
+  state.gameOver=true;
 
 
-/* =========================================================
-   游戏结束
-========================================================= */
+  showModal({
 
-function endGame(playerIndex){
+    title:"🏆 游戏结束",
 
-  GAME.gameOver=true;
-
-  stopTaskTimer();
-
-  const winner=
-    GAME.players[playerIndex];
-
-
-  showModal(
-    "🎉 游戏结束",
-    `
-      <div
-        style="
-          text-align:center;
-          font-size:18px;
-          font-weight:800;
-          margin:8px 0;
-        "
-      >
-        ${escapeHtml(winner.name)}
+    body:
+      `<div class="result">
+        ${player.name} 获胜！
       </div>
 
-      <div
-        style="
-          text-align:center;
-          color:#8e8e93;
-          font-size:13px;
-        "
-      >
-        所有棋子都到达终点！
-      </div>
-    `,
-    [
+      <div>
+        ${player.pieces.length} 个棋子全部准确到达终点。
+      </div>`,
+
+    actions:[
 
       {
-        text:"再玩一局",
+        text:"再来一局",
         primary:true,
-        action:()=>{
-
-          closeModal();
+        fn:()=>{
 
           startGame();
 
@@ -3045,19 +2608,67 @@ function endGame(playerIndex){
 
       {
         text:"返回设置",
-        action:()=>{
+        primary:false,
+        fn:()=>{
 
-          closeModal();
-
-          showPage(
-            "setupPage"
-          );
+          showPage("setupPage");
 
         }
       }
 
     ]
-  );
+
+  });
+
+}
+
+
+/* =========================================================
+   设置
+========================================================= */
+
+function gameSettings(){
+
+  showModal({
+
+    title:"游戏设置",
+
+    body:
+      "当前游戏进行中。<br><br>
+      如果重新开始，本局进度会清除。",
+
+    actions:[
+
+      {
+        text:"重新开始",
+        primary:true,
+        fn:()=>{
+
+          startGame();
+
+        }
+      },
+
+      {
+        text:"返回设置",
+        primary:false,
+        fn:()=>{
+
+          showPage("setupPage");
+
+        }
+      },
+
+      {
+        text:"关闭",
+        primary:false,
+        fn:()=>{}
+
+      }
+
+    ]
+
+  });
 
 }
 
@@ -3066,140 +2677,118 @@ function endGame(playerIndex){
    弹窗
 ========================================================= */
 
-function showModal(
-  title,
-  content,
-  buttons
-){
+function showModal(options){
 
-  closeModal();
+  state.waiting=true;
 
 
-  const mask=
+  const layer=
     document.createElement("div");
 
-  mask.className=
-    "modalMask";
-
-  mask.id=
-    "activeModal";
+  layer.className=
+    "modalLayer";
 
 
   const modal=
     document.createElement("div");
 
   modal.className=
-    "modal";
+    "modal center";
 
 
-  const titleEl=
+  const title=
     document.createElement("div");
 
-  titleEl.className=
+  title.className=
     "modalTitle";
 
-  titleEl.textContent=
-    title;
+  title.textContent=
+    options.title||"";
 
 
-  const textEl=
+  const body=
     document.createElement("div");
 
-  textEl.className=
-    "modalText";
+  body.className=
+    "modalBody";
 
-  textEl.innerHTML=
-    content||"";
+  body.innerHTML=
+    options.body||"";
 
 
-  const buttonBox=
+  const actions=
     document.createElement("div");
 
-  buttonBox.className=
-    "modalButtons";
+  actions.className=
+    "actions";
 
 
-  buttons.forEach(
-    button=>{
+  (options.actions||[])
+  .forEach(action=>{
 
-      const el=
-        document.createElement("button");
+    const button=
+      document.createElement("button");
 
-      el.className=
-        "btn "+
-        (
-          button.primary
-          ?"btnBlue"
-          :"btnGray"
-        );
+    button.className=
+      "actionBtn"+
+      (action.primary
+        ?" primary"
+        :"");
 
-      el.textContent=
-        button.text;
-
-      el.onclick=
-        button.action;
-
-      buttonBox.appendChild(el);
-
-    }
-  );
+    button.textContent=
+      action.text;
 
 
-  modal.appendChild(titleEl);
+    button.onclick=()=>{
 
-  modal.appendChild(textEl);
+      layer.remove();
 
-  modal.appendChild(buttonBox);
+      state.waiting=false;
 
-  mask.appendChild(modal);
+      if(action.fn){
+        action.fn();
+      }
 
-  $("modalRoot").appendChild(mask);
-
-}
+    };
 
 
-/* =========================================================
-   关闭弹窗
-========================================================= */
+    actions.appendChild(button);
 
-function closeModal(){
+  });
 
-  const active=
-    $("activeModal");
 
-  if(active){
+  modal.appendChild(title);
 
-    active.remove();
+  modal.appendChild(body);
 
-  }
+  modal.appendChild(actions);
+
+  layer.appendChild(modal);
+
+  document.body.appendChild(layer);
 
 }
 
 
 /* =========================================================
-   防止 HTML 注入
-========================================================= */
-
-function escapeHtml(value){
-
-  return String(value)
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#039;");
-
-}
-
-
-/* =========================================================
-   防止页面刷新造成错误
+   防止手机返回键误退出游戏的一部分体验处理
 ========================================================= */
 
 window.addEventListener(
   "beforeunload",
-  ()=>{
-    stopTaskTimer();
+  e=>{
+
+    if(
+      !state.gameOver&&
+      document
+        .getElementById("gamePage")
+        .classList.contains("active")
+    ){
+
+      e.preventDefault();
+
+    }
+
   }
 );
 
